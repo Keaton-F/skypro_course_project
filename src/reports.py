@@ -1,10 +1,10 @@
+import json
+import logging
 import os
 from datetime import datetime
 from functools import wraps
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 
-import json
-import logging
 import pandas as pd
 
 logger = logging.getLogger(__name__)
@@ -18,7 +18,7 @@ def report_to_file(filename: Optional[str] = None) -> Callable:
     def decorator(func: Callable[..., pd.DataFrame]) -> Callable[..., pd.DataFrame]:
 
         @wraps(func)
-        def wrapper(*args, **kwargs) -> pd.DataFrame:
+        def wrapper(*args: Any, **kwargs: Any) -> pd.DataFrame:
             result_df: pd.DataFrame = func(*args, **kwargs)
 
             logger.info("Формирование отчета и сохранение в файл")
@@ -60,7 +60,7 @@ def report_to_file(filename: Optional[str] = None) -> Callable:
 def spending_by_category(
     transactions: pd.DataFrame,
     category: str,
-    date: Optional[str] = None,
+    date: str | None = None,
 ) -> pd.DataFrame:
     """
     Возвращает транзакции по категории за последние 3 месяца.
@@ -68,16 +68,11 @@ def spending_by_category(
 
     logger.info(f"Запуск отчета по категории: {category}")
 
-    end_date = (
-        pd.to_datetime(date, dayfirst=True)
-        if date else datetime.now()
-    )
+    end_date = pd.to_datetime(date, dayfirst=True) if date else datetime.now()
 
     start_date = end_date - pd.DateOffset(months=3)
 
-    transactions["Дата операции"] = pd.to_datetime(
-        transactions["Дата операции"], dayfirst=True
-    )
+    transactions["Дата операции"] = pd.to_datetime(transactions["Дата операции"], dayfirst=True)
 
     filtered_df = transactions[
         (transactions["Категория"] == category)

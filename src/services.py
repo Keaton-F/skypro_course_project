@@ -1,27 +1,25 @@
 import json
 import logging
 import os
+
 import pandas as pd
 
 # Создание папки logs, если ее нет
-os.makedirs(
-    os.path.join(os.path.dirname(__file__), '..', 'logs'),
-    exist_ok=True
-)
+os.makedirs(os.path.join(os.path.dirname(__file__), "..", "logs"), exist_ok=True)
 
 # Настройка логирования
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    filename=os.path.join(os.path.dirname(__file__), '..', 'logs', 'services.log'),
-    filemode='a',
-    encoding='utf-8'
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    filename=os.path.join(os.path.dirname(__file__), "..", "logs", "services.log"),
+    filemode="a",
+    encoding="utf-8",
 )
 
 logger = logging.getLogger(__name__)
 
 
-def simple_search(data, query: str) -> str:
+def simple_search(data: pd.DataFrame, query: str) -> str:
     """
     Выполняет простой поиск транзакций по описанию и категории.
 
@@ -40,17 +38,16 @@ def simple_search(data, query: str) -> str:
     query = query.lower().strip()
 
     # Фильтрация
-    mask = (
-        data['Описание'].fillna('').str.lower().str.contains(query) |
-        data['Категория'].fillna('').str.lower().str.contains(query)
-    )
+    mask = data["Описание"].fillna("").str.lower().str.contains(query) | data["Категория"].fillna(
+        ""
+    ).str.lower().str.contains(query)
 
     filtered_df = data[mask].copy()
 
     # Преобразование дат в строковый формат
     for col in filtered_df.columns:
         if pd.api.types.is_datetime64_any_dtype(filtered_df[col]):
-            filtered_df[col] = filtered_df[col].dt.strftime('%Y-%m-%d %H:%M:%S')
+            filtered_df[col] = filtered_df[col].dt.strftime("%Y-%m-%d %H:%M:%S")
 
     search_list = filtered_df.to_dict(orient="records")
 

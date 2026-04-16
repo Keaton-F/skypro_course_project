@@ -1,8 +1,9 @@
 import os
+
 import pandas as pd
 
-from src.services import simple_search
 from src.reports import spending_by_category
+from src.services import simple_search
 from src.views import main_page
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -34,11 +35,7 @@ def main() -> None:
     print(search_result)
 
     # --- Отчет ---
-    report = spending_by_category(
-        data,
-        "Супермаркеты",
-        date="15.03.2025"
-    )
+    report = spending_by_category(data, "Супермаркеты", date="15.03.2025")
     print(f"Отчет готов, найдено строк: {len(report)}")
 
     # --- Главная страница ---
