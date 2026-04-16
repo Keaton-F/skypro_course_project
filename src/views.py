@@ -3,7 +3,7 @@ import logging
 from datetime import datetime
 import pandas as pd
 
-from utils import (
+from src.utils import (
     get_greeting,
     get_user_settings,
     get_currency_rates,
@@ -11,6 +11,16 @@ from utils import (
 )
 
 logger = logging.getLogger(__name__)
+
+# Надо будет ее перенести позже
+def to_py(obj):
+    if isinstance(obj, (pd.Series, pd.DataFrame)):
+        return obj.to_dict()
+
+    if hasattr(obj, "item"):  # numpy типы
+        return obj.item()
+
+    return obj
 
 
 def main_page(transactions: pd.DataFrame, date_str: str) -> str:
@@ -78,4 +88,9 @@ def main_page(transactions: pd.DataFrame, date_str: str) -> str:
         "stock_prices": get_stock_prices(settings.get("user_stocks", [])),
     }
 
-    return json.dumps(response, ensure_ascii=False, indent=4)
+    return json.dumps(
+        response,
+        ensure_ascii=False,
+        indent=4,
+        default=lambda o: o.item() if hasattr(o, "item") else o
+    )

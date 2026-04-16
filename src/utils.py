@@ -86,3 +86,4 @@ def get_currency_rates(currencies: List[str]) -> List[Dict[str, float]]:
 
         fallback = {"USD": 73.21, "EUR": 87.08}
         return [{"currency": curr, "rate": fallback.get(curr, 0)} for curr in currencies]
+

@@ -1,9 +1,9 @@
 import os
 import pandas as pd
 
-from services import simple_search
-from reports import spending_by_category
-from views import main_page
+from src.services import simple_search
+from src.reports import spending_by_category
+from src.views import main_page
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
