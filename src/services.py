@@ -3,7 +3,6 @@ import logging
 import os
 import pandas as pd
 
-
 os.makedirs(os.path.join(os.path.dirname(__file__), '..', 'logs'), exist_ok=True)
 
 logging.basicConfig(

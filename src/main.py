@@ -21,3 +21,12 @@ from reports import spending_by_category
 
 report = spending_by_category(data, "Супермаркеты", date="15.03.2025")
 print(f"Отчет готов, найдено строк: {len(report)}")
+
+from views import main_page
+
+main_page(data, '2025-03-15 12:00:00')
+
+if data is not None:
+    # Мы ПЕЧАТАЕМ то, что возвращает функция
+    final_json = main_page(data, '2025-03-20 15:00:00')
+    print(final_json)
